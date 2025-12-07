@@ -1,0 +1,28 @@
+# Render service configuration for gsn-school-app
+# Replace values as needed before committing
+
+services:
+  - type: web
+    name: gsn-school-app
+    env: node
+    plan: free
+    repo: .
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/dashboard
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: JWT_SECRET
+        value: REPLACE_ME  # set a secure secret in Render dashboard or change before push
+
+# Notes:
+# - Render will inject PORT automatically; the app uses process.env.PORT || 3000.
+# - For production use, set a secure JWT_SECRET in Render's Environment settings (not in this file),
+#   or replace `REPLACE_ME` with your secret before pushing (not recommended).
+# - If you plan to use a managed database (Postgres), update the code to use the DB_URL environment
+#   variable and set it in Render. If you'd like, I can prepare a Postgres migration and adapter.
